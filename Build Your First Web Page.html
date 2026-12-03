@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your First Web Page</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2a33;--mut:#5b6b75;--line:#d9d6cb;--acc:#0b6e8a;--accbg:#dff1f6;--ok:#17803d;--okbg:#e0f5e7;--bad:#b42318;--badbg:#fde8e6;--code:#10222b;--codeink:#e6f4f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#17252d;--ink:#e8eef1;--mut:#9fb0b9;--line:#2c3e48;--acc:#5cc3de;--accbg:#173843;--ok:#5ed08a;--okbg:#163a25;--bad:#ff8c80;--badbg:#44211e;--code:#0a1419;--codeink:#e6f4f8}}
+:root[data-theme="dark"]{--bg:#0f1a20;--card:#17252d;--ink:#e8eef1;--mut:#9fb0b9;--line:#2c3e48;--acc:#5cc3de;--accbg:#173843;--ok:#5ed08a;--okbg:#163a25;--bad:#ff8c80;--badbg:#44211e;--code:#0a1419;--codeink:#e6f4f8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",Verdana,system-ui,sans-serif}
+header{padding:22px 18px 8px;max-width:1100px;margin:auto}
+h1{font:800 30px/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 18px;max-width:1100px;margin:auto}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 13px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav button.done::after{content:" ✓"}
+main{max-width:1100px;margin:auto;padding:0 18px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+h2{font:700 24px Georgia,serif;margin:0 0 8px}
+.say{margin:0 0 10px}
+.task{background:var(--accbg);border-left:5px solid var(--acc);padding:10px 14px;border-radius:4px;margin:12px 0}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.ed{grid-template-columns:1fr}}
+.ed h3{font-size:14px;margin:0 0 4px;color:var(--mut)}
+textarea{width:100%;height:320px;background:var(--code);color:var(--codeink);border:0;border-radius:6px;padding:12px;font:15px/1.5 Consolas,"Courier New",monospace;resize:vertical;tab-size:2}
+iframe{width:100%;height:320px;border:2px solid var(--line);border-radius:6px;background:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:6px;padding:7px 14px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.btn.fill{background:var(--acc);color:var(--bg)}
+.hint{display:none;margin-top:8px;padding:10px 14px;background:var(--okbg);border-radius:6px;color:var(--ink)}
+.hint.show{display:block}
+.q p{font-weight:700;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;font:16px inherit;font-family:Consolas,"Courier New",monospace;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:6px;min-height:24px;font-weight:600}
+code,.k{font-family:Consolas,"Courier New",monospace;background:var(--accbg);padding:1px 5px;border-radius:4px;font-size:.92em}
+.flow{display:flex;align-items:center;gap:8px;margin:14px 0}
+.box{flex:0 0 auto;background:var(--accbg);border:2px solid var(--acc);border-radius:8px;padding:12px 14px;text-align:center;font-weight:700}
+.lane{flex:1;position:relative;height:60px;border-top:3px dashed var(--line);border-bottom:3px dashed var(--line);margin:0 6px}
+.dot{position:absolute;top:8px;font-size:13px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:12px}
+.req{background:var(--acc);color:var(--bg);animation:r 5s infinite linear}
+.res{background:var(--ok);color:var(--bg);top:32px;animation:s 5s infinite linear}
+@keyframes r{0%{left:0;opacity:1}40%{left:calc(100% - 90px);opacity:1}50%,100%{left:calc(100% - 90px);opacity:0}}
+@keyframes s{0%,50%{left:calc(100% - 90px);opacity:0}51%{opacity:1}100%{left:0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.req{left:0}.res{left:calc(100% - 90px)}}
+.house{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.house div{border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+.house b{display:block;color:var(--acc)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>Build Your First Web Page</h1>
+<p>One page, nine steps. Edit the code on the left and watch the page change on the right.</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+var PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="#9ccfe0"/><circle cx="215" cy="55" r="22" fill="#ffe08a"/><path d="M0 200L90 90l60 70 50-45 100 85z" fill="#3b7d93"/></svg>');
+function P(b){return '<!DOCTYPE html>\n<html>\n<head>\n  <title>My Profile</title>\n</head>\n<body>\n'+b+'\n</body>\n</html>';}
+var b1='  Hello World!';
+var b2='  <h1>Rahim\'s Profile</h1>\n  <p>I study in Class 9 in Chattogram.<br>I love cricket.</p>\n  <hr>';
+var b3='\n  <p><b>Name:</b> Rahim, <i>Age:</i> 15</p>\n  <p>My result: <strong>A+</strong></p>\n  <p>Water is H<sub>2</sub>O and 5<sup>2</sup> = 25</p>';
+var b4='\n  <h3>My hobbies</h3>\n  <ul type="square">\n    <li>Cricket</li>\n    <li>Reading</li>\n  </ul>\n  <h3>Places I want to visit</h3>\n  <ol start="1">\n    <li>Sylhet</li>\n    <li>Dhaka</li>\n    <li>Khulna</li>\n  </ol>';
+var b5='\n  <img src="photo.jpg" width="150" height="100">\n  <p><a href="https://www.bangladesh.gov.bd" target="_blank">Visit Bangladesh</a></p>';
+var b6='\n  <table border="1" cellspacing="0" cellpadding="6">\n    <caption>My marks</caption>\n    <tr>\n      <th>Subject</th>\n      <th>Marks</th>\n    </tr>\n    <tr>\n      <td>Bangla</td>\n      <td>82</td>\n    </tr>\n    <tr>\n      <td>Math</td>\n      <td>90</td>\n    </tr>\n  </table>';
+var b7='\n  <div style="background-color: pink; color: darkred; padding: 10px; text-align: center;">\n    My favourite colour is <span style="color: blue;">blue</span>.\n  </div>';
+var L=[
+{t:'0. What happens when you open a website?',say:'You type a web address and press Enter. In about two seconds a page appears. Watch the trip below.',flow:1,
+ task:'Think: you are the diner in a restaurant. Who is the chef?',
+ q:{q:'Which one sends the response back to your browser?',o:['The client','The server','The hyperlink'],a:1,e:'The server is the chef. It prepares the page and sends it back.'}},
+{t:'1. The page skeleton',say:'Every page has the same skeleton. <code>html</code> wraps everything. <code>head</code> holds hidden things like the title. <code>body</code> holds everything you can see.',
+ code:P(b1),task:'Change the text in <code>&lt;title&gt;</code> and the text in the body. The title does not show here, but it appears on a real browser tab.',
+ hint:'Change "My Profile" to your own name. Then change Hello World! to a sentence about you.',
+ q:{q:'Where does visible content go?',o:['&lt;head&gt;','&lt;body&gt;','&lt;title&gt;'],a:1,e:'Everything you can see goes inside body.'}},
+{t:'2. Headings and paragraphs',say:'Headings go from <code>h1</code> (biggest) to <code>h6</code> (smallest). <code>p</code> makes a paragraph. <code>br</code> starts a new line. <code>hr</code> draws a line. <code>br</code> and <code>hr</code> have no closing tag.',
+ code:P(b2),task:'Add an <code>&lt;h2&gt;</code> under the line. Then add a second paragraph.',
+ hint:'Try: <code>&lt;h2&gt;About me&lt;/h2&gt;</code> and <code>&lt;p&gt;My second paragraph.&lt;/p&gt;</code>',
+ q:{q:'Which tag draws a horizontal line?',o:['&lt;br&gt;','&lt;hr&gt;','&lt;h1&gt;'],a:1,e:'hr = horizontal rule. br is a line break.'}},
+{t:'3. Text formatting',say:'<code>b</code> bold, <code>i</code> italic, <code>u</code> underline. <code>strong</code> and <code>em</code> mean important text. <code>sup</code> raises text, <code>sub</code> lowers it.',
+ code:P(b2+b3),task:'Write (a + b)² in HTML using <code>sup</code>. Then underline your name with <code>&lt;u&gt;</code>.',
+ hint:'<code>(a + b)&lt;sup&gt;2&lt;/sup&gt;</code> and <code>&lt;u&gt;Rahim&lt;/u&gt;</code>',
+ q:{q:'How do you write H₂O?',o:['H&lt;sub&gt;2&lt;/sub&gt;O','H&lt;sup&gt;2&lt;/sup&gt;O','H&lt;b&gt;2&lt;/b&gt;O'],a:0,e:'sub lowers the 2.'}},
+{t:'4. Lists',say:'<code>ul</code> is a bullet list. <code>ol</code> is a numbered list. Each item is an <code>li</code>. Attributes such as <code>type</code> and <code>start</code> change how lists look.',
+ code:P(b2+b3+b4),task:'Make the numbered list start at 21. Then change the bullets to <code>type="circle"</code>.',
+ hint:'Change <code>start="1"</code> to <code>start="21"</code>.',
+ q:{q:'Which list starts numbering at 5?',o:['&lt;ol start="5"&gt;','&lt;ul start="5"&gt;','&lt;ol type="5"&gt;'],a:0,e:'start belongs to ol, and its value is the first number.'}},
+{t:'5. Links and images',say:'<code>a</code> makes a link. <code>href</code> is the address. <code>target="_blank"</code> opens a new tab. <code>img</code> shows a picture. <code>src</code> is the file name. A real page would use your own photo file.',
+ code:P(b2+b3+b4+b5),task:'Put the <code>&lt;img&gt;</code> inside the <code>&lt;a&gt;</code> tag so the picture becomes a link. Then change the width.',
+ hint:'<code>&lt;a href="..."&gt;&lt;img src="photo.jpg"&gt;&lt;/a&gt;</code>',
+ q:{q:'What does target="_blank" do?',o:['Opens the link in a new tab','Hides the link','Makes the link blue'],a:0,e:'_blank means a new tab or window.'}},
+{t:'6. Tables',say:'<code>table</code> is the grid. <code>tr</code> is a row. <code>th</code> is a bold header cell. <code>td</code> is a normal cell. <code>border</code>, <code>cellspacing</code> and <code>cellpadding</code> change the look.',
+ code:P(b2+b3+b4+b5+b6),task:'Add one more row for English. Then make the header cell span two columns with <code>colspan="2"</code> in a new row above.',
+ hint:'New row: <code>&lt;tr&gt;&lt;th colspan="2"&gt;Class 9&lt;/th&gt;&lt;/tr&gt;</code>. <code>rowspan</code> joins cells downward, <code>colspan</code> joins them sideways.',
+ q:{q:'Which attribute joins cells vertically?',o:['colspan','rowspan','cellspacing'],a:1,e:'rowspan joins rows. colspan joins columns.'}},
+{t:'7. div, span and CSS',say:'<code>div</code> groups a big block. <code>span</code> marks a few words inside a line. CSS in the <code>style</code> attribute sets colours, size and space.',
+ code:P(b2+b7),task:'Change the colours. Add <code>font-size: 24px;</code> and <code>border: 2px solid black;</code> to the div.',
+ hint:'Inside style, separate each property with a semicolon.',
+ q:{q:'Which CSS property adds space inside the border?',o:['margin','padding','width'],a:1,e:'padding = inside the border. margin = outside.'}},
+{t:'8. Putting it online',say:'Files on your computer can only be seen by you. To publish them you need four things.',house:1,
+ task:'Which one is the street sign, and which one is the GPS location?',
+ q:{q:'What do people type to find your site?',o:['The IP address only','The domain name','The file size'],a:1,e:'The domain name is the friendly name. It points to the IP address.'}},
+{t:'9. Bug hunt',say:'This page is broken. It has two mistakes. Find them and fix them so the preview looks right.',
+ code:'<!DOCTYPE html>\n<html>\n<head>\n  <title>Broken page</title>\n</head>\n<body>\n  <p>Welcome to <em>my website!</p></em>\n  <table border="1">\n    <tr>\n      <tc>Hello</tc>\n    </tr>\n  </table>\n</body>\n</html>',
+ task:'Find 2 mistakes. Tags must close in reverse order, and cells need the right tag.',
+ hint:'1) <code>&lt;p&gt;&lt;em&gt;...&lt;/em&gt;&lt;/p&gt;</code> (tags overlapped). 2) <code>&lt;tc&gt;</code> should be <code>&lt;td&gt;</code>.',
+ q:{q:'Tags must close in…',o:['Any order','The same order they opened','Reverse order'],a:2,e:'First in, last out.'}}
+];
+var cur=0,done={};
+var nav=document.getElementById('nav'),main=document.getElementById('main');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function build(i){
+ var s=L[i],h='<div class="card"><h2>'+s.t+'</h2><p class="say">'+s.say+'</p>';
+ if(s.flow)h+='<div class="flow"><div class="box">You<br>(Client)</div><div class="lane"><span class="dot req">Request: give me the page</span><span class="dot res">Response: here it is</span></div><div class="box">Server<br>(Chef)</div></div>';
+ if(s.house)h+='<div class="house"><div><b>1. HTML files</b>The house you built</div><div><b>2. Web hosting</b>Rented land, always switched on</div><div><b>3. IP address</b>GPS coordinates, like 192.0.2.1</div><div><b>4. Domain name</b>Street sign, like wikipedia.org</div></div>';
+ h+='<div class="task"><b>Your task:</b> '+s.task+'</div>';
+ if(s.code!==undefined)h+='<div class="ed"><div><h3>Type HTML here</h3><textarea id="ta" spellcheck="false"></textarea></div><div><h3>Your page</h3><iframe id="fr" sandbox="" title="Preview"></iframe></div></div><div class="btns"><button class="btn" id="rs">Reset code</button>'+(s.hint?'<button class="btn" id="hb">Show hint</button>':'')+'</div>'+(s.hint?'<div class="hint" id="ht">'+s.hint+'</div>':'');
+ h+='</div><div class="card q"><p>Quick check: '+s.q.q+'</p>';
+ s.q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});
+ h+='<div class="fb" id="fb"></div></div>';
+ h+='<div class="btns">'+(i>0?'<button class="btn" id="pv">Back</button>':'')+(i<L.length-1?'<button class="btn fill" id="nx">Next step</button>':'')+'</div>';
+ main.innerHTML=h;
+ if(s.code!==undefined){
+  var ta=document.getElementById('ta'),fr=document.getElementById('fr'),t;
+  var run=function(){fr.srcdoc=ta.value.split('photo.jpg').join(PH)};
+  ta.value=s.code;run();
+  ta.oninput=function(){clearTimeout(t);t=setTimeout(run,250)};
+  ta.onkeydown=function(e){if(e.key==='Tab'){e.preventDefault();var p=ta.selectionStart;ta.value=ta.value.slice(0,p)+'  '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=p+2}};
+  document.getElementById('rs').onclick=function(){ta.value=s.code;run()};
+  var hb=document.getElementById('hb');if(hb)hb.onclick=function(){document.getElementById('ht').classList.toggle('show')};
+ }
+ var opts=main.querySelectorAll('.opt'),fb=document.getElementById('fb');
+ opts.forEach(function(b){b.onclick=function(){
+  var k=+b.dataset.k;
+  if(k===s.q.a){b.className='opt ok';fb.textContent='Correct! '+s.q.e;fb.style.color='var(--ok)';done[i]=1;paint()}
+  else{b.className='opt no';fb.textContent='Not quite. Try again.';fb.style.color='var(--bad)'}
+ }});
+ var pv=document.getElementById('pv'),nx=document.getElementById('nx');
+ if(pv)pv.onclick=function(){go(i-1)};if(nx)nx.onclick=function(){go(i+1)};
+}
+function paint(){nav.innerHTML='';L.forEach(function(s,i){var b=document.createElement('button');b.textContent=i;b.title=s.t;b.className=(i===cur?'on ':'')+(done[i]?'done':'');b.onclick=function(){go(i)};nav.appendChild(b)})}
+function go(i){cur=i;build(i);paint();window.scrollTo(0,0)}
+go(0);
+</script>
+</body>
+</html>
